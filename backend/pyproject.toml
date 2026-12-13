@@ -1,4 +1,4 @@
-﻿[project]
+[project]
 name = "aws-codequest-solution"
 version = "0.1.0"
 description = "Add your description here"
@@ -7,7 +7,13 @@ authors = [
     { name = "somyasrishti2710", email = "somyasrishti2710@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "boto3>=1.44.23",
+    "fastapi>=0.168.0",
+    "pydantic>=2.14.4",
+    "qrcode[pil]>=8.2",
+    "uvicorn[standard]>=0.56.0",
+]
 
 [project.scripts]
 aws-codequest-solution = "aws_codequest_solution:main"
