@@ -1,0 +1,18 @@
+﻿[project]
+name = "aws-codequest-solution"
+version = "0.1.0"
+description = "Add your description here"
+readme = "../README.md"
+authors = [
+    { name = "somyasrishti2710", email = "somyasrishti2710@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+aws-codequest-solution = "aws_codequest_solution:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
