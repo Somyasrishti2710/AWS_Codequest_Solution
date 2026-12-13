@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from uuid import uuid4
 import boto3
@@ -6,8 +7,21 @@ import qrcode
 import os
 from io import BytesIO
 from botocore.exceptions import ClientError
+from mangum import Mangum
 
 app = FastAPI(title="Real Paper API")
+
+# CORS configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
 
 # AWS configuration
 AWS_REGION = "ap-southeast-2"
@@ -20,13 +34,12 @@ KMS_KEY_ARN = (
     "key/c7ab3d4a-b5a7-434a-a251-79599132f4cb"
 )
 
-# Use environment variable later when API is deployed
 BASE_URL = os.getenv(
     "REALPAPER_BASE_URL",
     "http://127.0.0.1:8000"
 )
 
-# Connect to AWS using configured credentials
+# AWS connections
 dynamodb = boto3.resource(
     "dynamodb",
     region_name=AWS_REGION
@@ -74,14 +87,12 @@ def register_certificate(certificate: Certificate):
         f"{BASE_URL}/certificates/{certificate_id}"
     )
 
-    # Generate QR code in memory
     qr = qrcode.make(verification_url)
 
     image_buffer = BytesIO()
     qr.save(image_buffer, format="PNG")
     image_buffer.seek(0)
 
-    # Upload QR code to S3 with KMS encryption
     s3_key = f"qr_codes/{certificate_id}.png"
 
     try:
@@ -94,12 +105,10 @@ def register_certificate(certificate: Certificate):
             SSEKMSKeyId=KMS_KEY_ARN
         )
 
-        # Save certificate details in DynamoDB
         table.put_item(
             Item=certificate_data
         )
 
-        # Generate temporary download link
         qr_download_url = s3.generate_presigned_url(
             "get_object",
             Params={
@@ -192,6 +201,7 @@ def revoke_certificate(certificate_id: str):
             status_code=500,
             detail="Database operation failed"
         )
-    
-from mangum import Mangum
+
+
+# AWS Lambda handler
 handler = Mangum(app)
