@@ -10,6 +10,7 @@ requires-python = ">=3.14"
 dependencies = [
     "boto3>=1.44.23",
     "fastapi>=0.168.0",
+    "mangum>=0.22.0",
     "pydantic>=2.14.4",
     "qrcode[pil]>=8.2",
     "uvicorn[standard]>=0.56.0",
