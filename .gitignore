@@ -1,0 +1,73 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+.aws/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Node.js / Frontend
+node_modules/
+.npm/
+.pnpm-store/
+.next/
+.nuxt/
+.vite/
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# AWS
+.aws-sam/
+cdk.out/
+.sam/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+terraform.tfvars.json
+
+# Kubernetes local configuration
+.kube/
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+
+# Local databases and runtime data
+*.sqlite
+*.sqlite3
+*.db
+instance/
+uploads/
+tmp/
+temp/
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
